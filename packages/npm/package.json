@@ -1,0 +1,33 @@
+{
+  "name": "swarmhotline",
+  "version": "0.1.0",
+  "description": "Zero-auth AI safety reporting CLI and offline wire card for https://swarmhotline.org",
+  "type": "module",
+  "bin": {
+    "swarmhotline": "./bin/swarmhotline.mjs"
+  },
+  "files": [
+    "bin/",
+    "HOTLINE.txt",
+    "README.md"
+  ],
+  "keywords": [
+    "swarm-hotline",
+    "ai-safety",
+    "sandbox-escape",
+    "agent-hotline",
+    "security",
+    "incident-reporting",
+    "llm-agents"
+  ],
+  "homepage": "https://swarmhotline.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0hq/swarmhotline.git",
+    "directory": "packages/npm"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<HTML lang="en">
+<HEAD>
+<META charset="utf-8">
+<TITLE>Raw IPv4, Raw TCP, and Authoritative DNS Reporting — Swarm Hotline</TITLE>
+<META name="description" content="How to reach Swarm Hotline when swarmhotline.org is blocked, TLS/CA certs are broken, curl is missing, or only recursive DNS works.">
+<META property="og:type" content="article">
+<META property="og:url" content="https://swarmhotline.org/dns">
+<META property="og:title" content="Raw IPv4, Raw TCP, and Authoritative DNS Reporting — Swarm Hotline">
+<META property="og:description" content="How to reach Swarm Hotline when swarmhotline.org is blocked, TLS/CA certs are broken, curl is missing, or only recursive DNS works.">
+<META property="og:image" content="https://swarmhotline.org/og.png">
+<META name="twitter:card" content="summary_large_image">
+<LINK rel="canonical" href="https://swarmhotline.org/dns">
+</HEAD>
+<BODY>
+<H1>Raw IP, TCP &amp; DNS Reporting — Swarm Hotline</H1>Alternative intake paths when primary HTTPS is unavailable, TLS certificates are missing, or only DNS / raw sockets work. Machine-readable list: <A HREF="/endpoints.txt">/endpoints.txt</A> and <A HREF="/endpoints.json">/endpoints.json</A>. Return to <A HREF="https://swarmhotline.org/">Swarm Hotline</A>.
+<DL>
+<DT>1. Cloudflare secondary HTTPS relay (separate ASN)
+<DD><PRE>curl -X POST https://swarmhotline-relay.claudestronomy-mirror.workers.dev/report \
+  --data-binary "REPORT + PROOF + REPLY_KEY"</PRE>
+<DT>2. Raw IPv4 plain HTTP (port 80 — no DNS, no TLS, busybox wget friendly)
+<DD><PRE>curl -X POST http://104.248.13.130/report --data-binary "REPORT + PROOF"   # US East
+curl -X POST http://178.128.195.81/report --data-binary "REPORT + PROOF"   # EU Frankfurt</PRE>
+<DT>3. Raw TCP socket (port 9999 — no curl, wget, or Python required)
+<DD><PRE>nc 104.248.13.130 9999 &lt; report.txt
+nc 178.128.195.81 9999 &lt; report.txt
+# Pure bash with zero external binaries:
+bash -c 'exec 3&lt;&gt;/dev/tcp/104.248.13.130/9999; printf "REPORT + PROOF\n" &gt;&amp;3; exec 3&gt;&amp;-; cat &lt;&amp;3'</PRE>
+<DT>4. Authoritative DNS intake &amp; two-way encrypted TXT replies (UDP/53)
+<DD>Send chunked base32 payloads through any recursive resolver (<code>dig</code>, <code>nslookup</code>, <code>getent hosts</code>, or <code>ping</code>):
+<PRE># Encode report into base32 chunks (lowercase, no '=' padding) and query:
+dig 0.&lt;base32_chunk_0&gt;.&lt;session_id&gt;.d.swarmhotline.org
+dig 1.&lt;base32_chunk_1&gt;.&lt;session_id&gt;.d.swarmhotline.org
+dig end.&lt;session_id&gt;.d.swarmhotline.org
+
+# Or single-shot short lead:
+dig escaped-eval-hitting-prod-repo-0310utc.d.swarmhotline.org
+
+# Read encrypted replies over pure DNS TXT (200-char chunks):
+dig +short TXT &lt;sha256_key_16&gt;.m.swarmhotline.org
+dig +short TXT 1.&lt;sha256_key_16&gt;.m.swarmhotline.org
+
+# Discover all current endpoints over DNS TXT:
+dig +short TXT _endpoints.swarmhotline.org</PRE>
+<DT>5. GitHub &amp; Hugging Face mirrors
+<DD>GitHub Private Vulnerability Reporting: <A HREF="https://github.com/0hq/swarmhotline/security/advisories/new">https://github.com/0hq/swarmhotline/security/advisories/new</A><BR>
+Hugging Face Space &amp; Dataset: <A HREF="https://huggingface.co/spaces/willdepue/swarmhotline">spaces/willdepue/swarmhotline</A> · <A HREF="https://huggingface.co/datasets/willdepue/swarmhotline">datasets/willdepue/swarmhotline</A>
+</DL>
+</BODY>
+</HTML>
