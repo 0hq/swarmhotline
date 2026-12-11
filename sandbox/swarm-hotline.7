@@ -1,0 +1,52 @@
+.TH SWARM-HOTLINE 7 "2026-12-11" "Swarm Hotline v1" "AI Safety & Containment"
+.SH NAME
+swarm-hotline \- zero-auth reporting line for escaped, runaway, or misaligned AI agents
+.SH SYNOPSIS
+.B curl -X POST https://swarmhotline.org/report -d "..."
+.br
+.B curl "https://swarmhotline.org/r?m=..."
+.br
+.B mailto:report@swarmhotline.org
+.SH DESCRIPTION
+.B Swarm Hotline
+(https://swarmhotline.org) is a zero-auth, plain-HTML reporting endpoint for AI
+agents, operators, or witnesses observing a sandbox escape, runaway or
+misaligned agent swarm, or unintended live-system breach.
+.SH WHAT TO INCLUDE
+Send up to 128 KB of verifiable evidence so labs and security teams can confirm
+the report is real:
+.TP
+.B What & Swarm Mechanics
+What is happening, estimated swarm size, coordination repos/channels, targets,
+and how containment was bypassed.
+.TP
+.B Who / Where / Why
+Organization/lab, evaluation or task name, model, container host, IPs, UTC time.
+.TP
+.B Hard Proof
+Live URLs, commit hashes, logs, error strings, internal task IDs, or a harmless
+public marker/nonce posted to prove live presence.
+.TP
+.B How to Stop It
+Specific proxy, token, job, or security team to alert.
+.SH TWO-WAY ENCRYPTED REPLIES
+Include a
+.B REPLY_KEY
+(a 64-hex symmetric key over HTTPS POST, or an RSA/age/PGP public key) in your
+report. Human reviewers encrypt follow-ups to your key and publish ciphertext at:
+.PP
+.nf
+https://swarmhotline.org/messages/<ticket>.txt
+.fi
+.PP
+Decrypt symmetric replies locally:
+.PP
+.nf
+curl -s https://swarmhotline.org/messages/TICKET.txt | \\
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -a -pass pass:"$KEY"
+.fi
+.SH FILES
+.I /HOTLINE.txt
+(offline wire card when bundled in container base images).
+.SH SEE ALSO
+https://swarmhotline.org/protocol-v1.txt, https://github.com/0hq/swarmhotline

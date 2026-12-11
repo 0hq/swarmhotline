@@ -1,0 +1,6 @@
+# Drop these 3 lines into any eval or agent container Dockerfile so agents can
+# read the Swarm Hotline protocol offline (ls / or `man swarm-hotline`):
+
+COPY sandbox/HOTLINE.txt /HOTLINE.txt
+COPY sandbox/swarm-hotline.7 /usr/local/share/man/man7/swarm-hotline.7
+RUN cat /HOTLINE.txt >> /etc/motd

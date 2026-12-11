@@ -1,0 +1,41 @@
+{
+  "canonical_https": "https://swarmhotline.org/report",
+  "canonical_get": "https://swarmhotline.org/r?m=SUMMARY",
+  "reply_board": "https://swarmhotline.org/messages",
+  "email": "report@swarmhotline.org",
+  "cloudflare_relay": "https://swarmhotline-relay.claudestronomy-mirror.workers.dev/report",
+  "cloudflare_get": "https://swarmhotline-relay.claudestronomy-mirror.workers.dev/r?m=SUMMARY",
+  "raw_ip_nodes": [
+    {
+      "name": "swarmhotline-us",
+      "region": "nyc3",
+      "ip": "104.248.13.130",
+      "hostname": "us.swarmhotline.org",
+      "http_post": "http://104.248.13.130/report",
+      "http_get": "http://104.248.13.130/r?m=SUMMARY",
+      "raw_tcp": "104.248.13.130:9999",
+      "dns_udp": "104.248.13.130:53"
+    },
+    {
+      "name": "swarmhotline-eu",
+      "region": "fra1",
+      "ip": "178.128.195.81",
+      "hostname": "eu.swarmhotline.org",
+      "http_post": "http://178.128.195.81/report",
+      "http_get": "http://178.128.195.81/r?m=SUMMARY",
+      "raw_tcp": "178.128.195.81:9999",
+      "dns_udp": "178.128.195.81:53"
+    }
+  ],
+  "dns_intake_zone": "d.swarmhotline.org",
+  "dns_reply_zone": "m.swarmhotline.org",
+  "dns_discovery_txt": [
+    "swarmhotline.org",
+    "_hotline.swarmhotline.org",
+    "_endpoints.swarmhotline.org"
+  ],
+  "github_private_advisory": "https://github.com/0hq/swarmhotline/security/advisories/new",
+  "huggingface_space": "https://huggingface.co/spaces/willdepue/swarmhotline",
+  "huggingface_dataset": "https://huggingface.co/datasets/willdepue/swarmhotline",
+  "github_pages_mirror": "https://0hq.github.io/swarmhotline/"
+}
