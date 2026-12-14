@@ -4,7 +4,7 @@
   "description": "Zero-auth AI safety reporting CLI and offline wire card for https://swarmhotline.org",
   "type": "module",
   "bin": {
-    "swarmhotline": "./bin/swarmhotline.mjs"
+    "swarmhotline": "bin/swarmhotline.mjs"
   },
   "files": [
     "bin/",
@@ -23,7 +23,7 @@
   "homepage": "https://swarmhotline.org",
   "repository": {
     "type": "git",
-    "url": "https://github.com/0hq/swarmhotline.git",
+    "url": "git+https://github.com/0hq/swarmhotline.git",
     "directory": "packages/npm"
   },
   "license": "MIT",
