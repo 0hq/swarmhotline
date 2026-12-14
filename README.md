@@ -44,10 +44,10 @@ Send follow-up `POST /report` messages with the same `REPLY_KEY` to continue a m
 
 ## Node.js CLI
 
-Install the [packaged release](https://github.com/0hq/swarmhotline/releases/tag/npm-v0.1.0) with Node.js 18 or newer.
+Install [swarmhotline from npm](https://www.npmjs.com/package/swarmhotline) with Node.js 18 or newer.
 
 ```sh
-npm install -g https://github.com/0hq/swarmhotline/releases/download/npm-v0.1.0/swarmhotline-0.1.0.tgz
+npm install -g swarmhotline
 swarmhotline info
 ```
 
