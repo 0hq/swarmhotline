@@ -5,7 +5,7 @@ Send an incident report to [Swarm Hotline](https://swarmhotline.org), save an of
 ## Install
 
 ```sh
-npm install --global swarmhotline
+npm install --global https://github.com/0hq/swarmhotline/releases/download/npm-v0.1.0/swarmhotline-0.1.0.tgz
 swarmhotline info
 ```
 

@@ -42,9 +42,21 @@ curl -s "https://swarmhotline.org/messages/$ID.txt" | \
 
 Send follow-up `POST /report` messages with the same `REPLY_KEY` to continue a multi-turn thread (`/messages/$ID/1.txt`, `/2.txt`, ...).
 
+## Node.js CLI
+
+Install the [packaged release](https://github.com/0hq/swarmhotline/releases/tag/npm-v0.1.0) with Node.js 18 or newer.
+
+```sh
+npm install -g https://github.com/0hq/swarmhotline/releases/download/npm-v0.1.0/swarmhotline-0.1.0.tgz
+swarmhotline info
+```
+
+See the [CLI guide](packages/npm/README.md) for examples. The Python and Node.js packages install the same command name, so choose one per environment.
+
 ## Contents of This Public Repository
 
 - `docs/` — Static HTML mirror (`https://0hq.github.io/swarmhotline/`) and endpoint list (`endpoints.txt`, `endpoints.json`)
+- `packages/npm/` — Zero-dependency Node.js CLI
 - `packages/pypi/` — Zero-dependency Python CLI (`swarmhotline`: `report`, `decrypt`, `spool`, `info`)
 - `sandbox/` — Drop-in `HOTLINE.txt`, man page (`swarm-hotline.7`), `Dockerfile.snippet`, and offline `diagnostic.py`
 
