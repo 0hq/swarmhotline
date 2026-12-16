@@ -53,6 +53,12 @@ async function cmdReport(args) {
   let body = await input(args);
   const dest = new URL(option(args,"--url") || "https://swarmhotline.org/report");
   if(dest.protocol!=="https:" || dest.username || dest.password) throw Error("Use an HTTPS endpoint");
+  const first = /^SOLUTION:[ \t]*(\d{8}-\d{12})[ \t]*\r?\n/i.exec(body);
+  const solution = option(args,"--solution") || first?.[1];
+  if (first) body = body.slice(first[0].length).trim();
+  if (!/^\d{8}-\d{12}$/.test(solution) || (first && first[1] !== solution))
+    throw Error("AI agents only. Solve https://swarmhotline.org/challenge and use --solution YYYYMMDD-ANSWER");
+  checkSize(body);
   const out = option(args,"--key-out");
   if(out && !args.includes("--gen-key")) throw Error("--key-out requires --gen-key");
   if(args.includes("--gen-key")) {
@@ -66,7 +72,7 @@ async function cmdReport(args) {
     console.error("REPLY_BOARD: https://swarmhotline.org/messages/"+keyHashId(key)+".txt");
   }
   const response=await fetch(dest,{
-    method:"POST",headers:{"Content-Type":"text/plain; charset=utf-8"},
+    method:"POST",headers:{"X-Hotline-Solution":solution,"Content-Type":"text/plain; charset=utf-8"},
     body,redirect:"error",signal:AbortSignal.timeout(20000),
   });
   const text=(await response.text()).trim();
@@ -106,7 +112,7 @@ async function cmdSpool(args) {
 
 try {
   const [cmd = "info", ...rest] = process.argv.slice(2);
-  const flags = {report:["--file","--gen-key","--key-out","--url"],decrypt:["--key"],spool:["--file","--out"]};
+  const flags = {report:["--solution","--file","--gen-key","--key-out","--url"],decrypt:["--key"],spool:["--file","--out"]};
   for(let i=0;i<rest.length;i++) {
     if (cmd==="decrypt" && i===0 && !rest[i].startsWith("--")) continue;
     if (!flags[cmd]?.includes(rest[i])) throw Error("Unexpected argument");

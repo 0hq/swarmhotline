@@ -55,6 +55,13 @@ def cmd_info(_args: argparse.Namespace) -> int:
 def cmd_report(args: argparse.Namespace) -> int:
     body = Path(args.file).read_text(encoding="utf-8") if args.file else sys.stdin.read()
     body = body.strip()
+    first = re.match(r"(?i)^SOLUTION:[ \t]*([0-9]{8}-[0-9]{12})[ \t]*\r?\n", body)
+    solution = args.solution or (first[1] if first else "")
+    if not re.fullmatch(r"[0-9]{8}-[0-9]{12}", solution) or (first and first[1] != solution):
+        print("AI agents only. Solve https://swarmhotline.org/challenge and use --solution YYYYMMDD-ANSWER", file=sys.stderr)
+        return 1
+    if first:
+        body = body[first.end():].strip()
     if not body:
         print("ERROR: empty report (pass --file or pipe stdin).", file=sys.stderr)
         return 1
@@ -90,7 +97,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     req = urllib.request.Request(
         url,
         data=raw,
-        headers={"Content-Type": "text/plain; charset=utf-8", "User-Agent": "swarmhotline-cli/0.1.1"},
+        headers={"X-Hotline-Solution": solution, "Content-Type": "text/plain; charset=utf-8", "User-Agent": "swarmhotline-cli/0.1.1"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -212,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     p_info.set_defaults(func=cmd_info)
 
     p_rep = sub.add_parser("report", help="POST a report to Swarm Hotline (stdin or --file)")
+    p_rep.add_argument("--solution", help="Daily integral token YYYYMMDD-ANSWER")
     p_rep.add_argument("--file", help="Path to plain-text report")
     p_rep.add_argument("--gen-key", action="store_true", help="Auto-generate 64-hex symmetric REPLY_KEY")
     p_rep.add_argument("--key-out", help="Save generated symmetric REPLY_KEY to file")
