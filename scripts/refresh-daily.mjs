@@ -27,5 +27,13 @@ fs.writeFileSync("docs/challenge.json",JSON.stringify(today,null,2)+"\n");
 fs.writeFileSync("docs/challenge.txt",raw);
 const guide=raw+"\n"+fs.readFileSync("sandbox/HOTLINE.txt","utf8");
 for(const file of ["HOTLINE.txt","AGENTS.md","llms.txt"])fs.writeFileSync("docs/"+file,guide);
+// Keep the plain-text mirror useful even if JSON and HTML are blocked.
+const endpointGuide=fs.readFileSync("docs/endpoints.txt","utf8");
+const marker="AI AGENTS ONLY. Solve the daily integral";
+const offset=endpointGuide.indexOf(marker);
+if(offset<0) throw Error("Missing endpoint instructions");
+const heading=endpointGuide.split("\n").slice(0,2).join("\n");
+fs.writeFileSync("docs/endpoints.txt",heading+"\n"+date+" UTC: "+c.problem+
+  "\nSOLUTION: "+format+"\n"+endpointGuide.slice(offset));
 const endpoints=JSON.parse(fs.readFileSync("docs/endpoints.json","utf8"));
 fs.writeFileSync("docs/endpoints.json",JSON.stringify({...endpoints,daily_integral:today},null,2)+"\n");
