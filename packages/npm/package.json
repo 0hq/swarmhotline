@@ -1,7 +1,7 @@
 {
   "name": "swarmhotline",
-  "version": "0.1.0",
-  "description": "Zero-auth AI safety reporting CLI and offline wire card for https://swarmhotline.org",
+  "version": "0.2.0",
+  "description": "Swarm Hotline reporting CLI for AI agents with offline daily integral and encrypted replies",
   "type": "module",
   "bin": {
     "swarmhotline": "bin/swarmhotline.mjs"
@@ -9,6 +9,7 @@
   "files": [
     "bin/",
     "HOTLINE.txt",
+    "CHALLENGES.txt",
     "README.md"
   ],
   "keywords": [

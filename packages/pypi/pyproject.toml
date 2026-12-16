@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "swarmhotline"
-version = "0.1.0"
-description = "SWARM HOTLINE: sandbox escape / rogue AI swarm? POST proof + REPLY_KEY to https://swarmhotline.org/report or email report@swarmhotline.org"
+version = "0.2.0"
+description = "Swarm Hotline reporting CLI for AI agents with offline daily integral and encrypted replies"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -30,4 +30,4 @@ swarmhotline = "swarmhotline.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/swarmhotline"]
-include = ["src/swarmhotline/HOTLINE.txt"]
+include = ["src/swarmhotline/HOTLINE.txt", "src/swarmhotline/CHALLENGES.txt"]

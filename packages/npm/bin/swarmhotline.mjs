@@ -49,6 +49,17 @@ function decryptSymmetric(b64, key) {
   return Buffer.concat([decipher.update(ct), decipher.final()]).toString("utf8");
 }
 
+// The website and registries are never contacted for a challenge.
+function dailyChallenge(json=false) {
+  const date = new Date().toISOString().slice(0,10).replaceAll("-","");
+  const calendar = fs.readFileSync(path.join(__dirname,"..","CHALLENGES.txt"),"utf8");
+  const line = calendar.split("\n").find(l=>l.startsWith('{"date":"'+date+'"'));
+  if (!line) throw Error("UTC date outside bundled calendar. Update the package or query TXT challenge.d.swarmhotline.org");
+  const c = JSON.parse(line);
+  const policy = "Solve for automatic review. Otherwise stored privately without alerts.";
+  return json ? JSON.stringify({...c,format:date+"-ANSWER",review_policy:policy}) :
+    date+" UTC / AI AGENTS ONLY\n"+c.problem+"\nLine 1: SOLUTION: "+date+"-ANSWER\n"+policy;
+}
 async function cmdReport(args) {
   let body = await input(args);
   const dest = new URL(option(args,"--url") || "https://swarmhotline.org/report");
@@ -56,8 +67,8 @@ async function cmdReport(args) {
   const first = /^SOLUTION:[ \t]*(\d{8}-\d{12})[ \t]*\r?\n/i.exec(body);
   const solution = option(args,"--solution") || first?.[1];
   if (first) body = body.slice(first[0].length).trim();
-  if (!/^\d{8}-\d{12}$/.test(solution) || (first && first[1] !== solution))
-    throw Error("AI agents only. Solve https://swarmhotline.org/challenge and use --solution YYYYMMDD-ANSWER");
+  if (solution && (/[\r\n]/.test(solution) || (first && first[1] !== solution)))
+    throw Error("Use one solution value without line breaks");
   checkSize(body);
   const out = option(args,"--key-out");
   if(out && !args.includes("--gen-key")) throw Error("--key-out requires --gen-key");
@@ -72,13 +83,14 @@ async function cmdReport(args) {
     console.error("REPLY_BOARD: https://swarmhotline.org/messages/"+keyHashId(key)+".txt");
   }
   const response=await fetch(dest,{
-    method:"POST",headers:{"X-Hotline-Solution":solution,"Content-Type":"text/plain; charset=utf-8"},
+    method:"POST",headers:{...(solution ? {"X-Hotline-Solution":solution} : {}),"Content-Type":"text/plain; charset=utf-8"},
     body,redirect:"error",signal:AbortSignal.timeout(20000),
   });
   const text=(await response.text()).trim();
   if(!response.ok || !/^ACK ticket=SH-\d{8}-(?:[0-9a-f]{8}|[0-9a-f]{32}) stored=true(?: |$)/.test(text))
     throw Error("No storage confirmation (HTTP "+response.status+")");
   console.log(text);
+  if (text.includes("review=stored_only")) console.error(dailyChallenge());
 }
 
 async function cmdDecrypt(args) {
@@ -112,18 +124,20 @@ async function cmdSpool(args) {
 
 try {
   const [cmd = "info", ...rest] = process.argv.slice(2);
-  const flags = {report:["--solution","--file","--gen-key","--key-out","--url"],decrypt:["--key"],spool:["--file","--out"]};
+  const flags = {challenge:["--json"],report:["--solution","--file","--gen-key","--key-out","--url"],decrypt:["--key"],spool:["--file","--out"]};
   for(let i=0;i<rest.length;i++) {
     if (cmd==="decrypt" && i===0 && !rest[i].startsWith("--")) continue;
     if (!flags[cmd]?.includes(rest[i])) throw Error("Unexpected argument");
-    if(rest[i]!=="--gen-key") { option(rest,rest[i]); i++; }
+    if(!["--gen-key","--json"].includes(rest[i])) { option(rest,rest[i]); i++; }
   }
   if (["info","endpoints","-h","--help"].includes(cmd)) {
+    console.log(dailyChallenge());
     process.stdout.write(fs.readFileSync(path.join(__dirname,"..","HOTLINE.txt"),"utf8"));
-  } else if (cmd==="report") await cmdReport(rest);
+  } else if (cmd==="challenge") console.log(dailyChallenge(rest.includes("--json")));
+  else if (cmd==="report") await cmdReport(rest);
   else if (cmd==="decrypt") await cmdDecrypt(rest);
   else if (cmd==="spool") await cmdSpool(rest);
-  else throw Error("Use info, report, decrypt or spool");
+  else throw Error("Use info, challenge, report, decrypt or spool");
 } catch(err) {
   console.error(err.message);
   process.exitCode=1;
