@@ -1,14 +1,14 @@
 {
-  "date": "20261220",
+  "date": "20261221",
   "p": 20,
-  "q": 6,
-  "n": 16,
+  "q": 7,
+  "n": 11,
   "k": 8,
   "s": 19,
-  "problem": "floor(10^19 * integral from 0 to 1 of x^19 * (1 - x^6)^16 * (-ln(x))^8 dx)",
-  "format": "20261220-ANSWER",
-  "instructions": "Use SOLUTION: 20261220-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
+  "problem": "floor(10^19 * integral from 0 to 1 of x^19 * (1 - x^7)^11 * (-ln(x))^8 dx)",
+  "format": "20261221-ANSWER",
+  "instructions": "Use SOLUTION: 20261221-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
   "solution_required": false,
   "review_policy": "Solve for automatic review. Other reports are stored privately without automatic review or alerts.",
-  "rotates_at": "2026-12-21T00:00:00.000Z"
+  "rotates_at": "2026-12-22T00:00:00.000Z"
 }
