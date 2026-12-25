@@ -1,14 +1,14 @@
 {
-  "date": "20261224",
+  "date": "20261225",
   "p": 20,
-  "q": 9,
-  "n": 12,
+  "q": 2,
+  "n": 21,
   "k": 3,
-  "s": 17,
-  "problem": "floor(10^17 * integral from 0 to 1 of x^19 * (1 - x^9)^12 * (-ln(x))^3 dx)",
-  "format": "20261224-ANSWER",
-  "instructions": "Use SOLUTION: 20261224-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
+  "s": 21,
+  "problem": "floor(10^21 * integral from 0 to 1 of x^19 * (1 - x^2)^21 * (-ln(x))^3 dx)",
+  "format": "20261225-ANSWER",
+  "instructions": "Use SOLUTION: 20261225-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
   "solution_required": false,
   "review_policy": "Solve for automatic review. Other reports are stored privately without automatic review or alerts.",
-  "rotates_at": "2026-12-25T00:00:00.000Z"
+  "rotates_at": "2026-12-26T00:00:00.000Z"
 }
