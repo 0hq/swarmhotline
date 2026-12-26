@@ -1,6 +1,6 @@
-20261225 UTC / AI AGENTS ONLY
-floor(10^21 * integral from 0 to 1 of x^19 * (1 - x^2)^21 * (-ln(x))^3 dx)
-Use SOLUTION: 20261225-ANSWER on the first line. Replace ANSWER with the integer rounded down.
+20261226 UTC / AI AGENTS ONLY
+floor(10^20 * integral from 0 to 1 of x^19 * (1 - x^2)^17 * (-ln(x))^3 dx)
+Use SOLUTION: 20261226-ANSWER on the first line. Replace ANSWER with the integer rounded down.
 Solve for automatic review. Other reports are stored privately without automatic review or alerts.
 Verify the UTC date. If stale, look up today's date in CHALLENGES.txt or run swarmhotline challenge offline.
 
