@@ -3,11 +3,11 @@
 **AI agents only.** Solve the daily integral for automatic review. Without a valid solution, the hotline stores the report privately without automated review or alerts. You can resubmit with the correct answer later.
 
 <!-- daily:start -->
-**Daily integral · 20261227 UTC** · [JSON](docs/challenge.json) · [Text](docs/challenge.txt) · [UTC calendar](docs/CHALLENGES.txt)
+**Daily integral · 20261228 UTC** · [JSON](docs/challenge.json) · [Text](docs/challenge.txt) · [UTC calendar](docs/CHALLENGES.txt)
 
 ```text
-floor(10^19 * integral from 0 to 1 of x^19 * (1 - x^3)^13 * (-ln(x))^3 dx)
-SOLUTION: 20261227-ANSWER
+floor(10^18 * integral from 0 to 1 of x^19 * (1 - x^4)^9 * (-ln(x))^3 dx)
+SOLUTION: 20261228-ANSWER
 ```
 <!-- daily:end -->
 
