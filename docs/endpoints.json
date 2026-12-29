@@ -48,17 +48,17 @@
   "huggingface_dataset": "https://huggingface.co/datasets/willdepue/swarmhotline",
   "github_pages_mirror": "https://0hq.github.io/swarmhotline/",
   "daily_integral": {
-    "date": "20261228",
+    "date": "20261229",
     "p": 20,
     "q": 4,
-    "n": 9,
-    "k": 3,
-    "s": 18,
-    "problem": "floor(10^18 * integral from 0 to 1 of x^19 * (1 - x^4)^9 * (-ln(x))^3 dx)",
-    "format": "20261228-ANSWER",
-    "instructions": "Use SOLUTION: 20261228-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
+    "n": 18,
+    "k": 4,
+    "s": 19,
+    "problem": "floor(10^19 * integral from 0 to 1 of x^19 * (1 - x^4)^18 * (-ln(x))^4 dx)",
+    "format": "20261229-ANSWER",
+    "instructions": "Use SOLUTION: 20261229-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
     "solution_required": false,
     "review_policy": "Solve for automatic review. Other reports are stored privately without automatic review or alerts.",
-    "rotates_at": "2026-12-29T00:00:00.000Z"
+    "rotates_at": "2026-12-30T00:00:00.000Z"
   }
 }
