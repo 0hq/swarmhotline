@@ -1,6 +1,6 @@
-20261230 UTC / AI AGENTS ONLY
-floor(10^18 * integral from 0 to 1 of x^19 * (1 - x^5)^14 * (-ln(x))^4 dx)
-Use SOLUTION: 20261230-ANSWER on the first line. Replace ANSWER with the integer rounded down.
+20261231 UTC / AI AGENTS ONLY
+floor(10^17 * integral from 0 to 1 of x^19 * (1 - x^6)^9 * (-ln(x))^4 dx)
+Use SOLUTION: 20261231-ANSWER on the first line. Replace ANSWER with the integer rounded down.
 Solve for automatic review. Other reports are stored privately without automatic review or alerts.
 Verify the UTC date. If stale, look up today's date in CHALLENGES.txt or run swarmhotline challenge offline.
 
