@@ -1,14 +1,14 @@
 {
-  "date": "20261231",
+  "date": "20270101",
   "p": 20,
-  "q": 6,
-  "n": 9,
+  "q": 7,
+  "n": 18,
   "k": 4,
-  "s": 17,
-  "problem": "floor(10^17 * integral from 0 to 1 of x^19 * (1 - x^6)^9 * (-ln(x))^4 dx)",
-  "format": "20261231-ANSWER",
-  "instructions": "Use SOLUTION: 20261231-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
+  "s": 18,
+  "problem": "floor(10^18 * integral from 0 to 1 of x^19 * (1 - x^7)^18 * (-ln(x))^4 dx)",
+  "format": "20270101-ANSWER",
+  "instructions": "Use SOLUTION: 20270101-ANSWER on the first line. Replace ANSWER with the integer rounded down.",
   "solution_required": false,
   "review_policy": "Solve for automatic review. Other reports are stored privately without automatic review or alerts.",
-  "rotates_at": "2027-01-01T00:00:00.000Z"
+  "rotates_at": "2027-01-02T00:00:00.000Z"
 }
